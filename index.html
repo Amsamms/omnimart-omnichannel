@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OmniMart , Buy Online, Pick Up Anywhere</title>
+<meta name="description" content="OmniMart, a clicks-and-bricks retailer where one inventory serves every channel. Ship to your door or pick up in store.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --coral:#F96167;--coral-dk:#e23b42;--gold:#F9E795;--navy:#2F3C7E;--navy-dk:#222c5e;
+  --ink:#1f2547;--muted:#6b7191;--line:#e7e8f1;--bg:#fafbff;--card:#fff;--sage:#3fa67a;
+  --shadow:0 18px 46px -26px rgba(47,60,126,.5);--radius:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Inter",-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,.display{font-family:"Outfit",sans-serif;font-weight:700;line-height:1.1}
+img{max-width:100%;display:block}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+
+.ticker{background:var(--navy);color:#fff;font-size:12.5px;letter-spacing:.04em;text-align:center;padding:8px 16px}
+.ticker b{color:var(--gold)}
+
+/* header */
+header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:18px;padding:14px 22px;max-width:1180px;margin:0 auto}
+.brand{font-family:"Outfit";font-weight:800;font-size:23px;color:var(--navy);display:flex;align-items:center;gap:9px}
+.brand .o{width:30px;height:30px;border-radius:9px;background:var(--coral);color:#fff;display:grid;place-items:center;font-size:18px}
+.nav-links{display:flex;gap:22px;margin-left:8px;font-size:14.5px;font-weight:500}
+.nav-links a:hover{color:var(--coral)}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:12px}
+.store-pill{display:flex;align-items:center;gap:8px;background:var(--bg);border:1.5px solid var(--line);border-radius:30px;padding:8px 14px;font-size:13px;font-weight:600;transition:.18s;max-width:260px}
+.store-pill:hover{border-color:var(--coral)}
+.store-pill svg{width:17px;height:17px;color:var(--coral);flex-shrink:0}
+.store-pill .lbl{color:var(--muted);font-weight:500}
+.store-pill b{color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cart-btn{position:relative;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:#fff;transition:.18s}
+.cart-btn:hover{background:var(--navy-dk)}
+.cart-btn svg{width:20px;height:20px}
+.cart-count{position:absolute;top:-3px;right:-3px;background:var(--coral);color:#fff;font-size:11px;font-weight:700;min-width:19px;height:19px;border-radius:10px;display:grid;place-items:center;padding:0 5px}
+.cart-count.hide{display:none}
+
+/* hero */
+.hero{background:linear-gradient(135deg,#fff 0%,#fff5f5 60%,#fffbe9 100%)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:56px 22px 60px;max-width:1180px;margin:0 auto}
+.kicker{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--line);border-radius:30px;padding:6px 14px;font-size:12.5px;font-weight:700;color:var(--coral-dk);letter-spacing:.04em;margin-bottom:18px}
+.kicker .dot{width:8px;height:8px;border-radius:50%;background:var(--sage);box-shadow:0 0 0 4px rgba(63,166,122,.18)}
+.hero h1{font-size:clamp(36px,5.4vw,60px);letter-spacing:-.02em;font-weight:800}
+.hero h1 em{font-style:normal;color:var(--coral)}
+.hero p.sub{font-size:18px;color:var(--muted);max-width:460px;margin:18px 0 26px}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;border-radius:30px;font-weight:600;font-size:15px;transition:.2s;border:1.5px solid transparent}
+.btn-primary{background:var(--coral);color:#fff}
+.btn-primary:hover{background:var(--coral-dk);transform:translateY(-2px);box-shadow:var(--shadow)}
+.btn-ghost{border-color:var(--navy);color:var(--navy)}
+.btn-ghost:hover{background:var(--navy);color:#fff}
+.hero-card{position:relative}
+.hero-img{border-radius:22px;overflow:hidden;box-shadow:var(--shadow);aspect-ratio:4/3.4;background:#e7e8f1}
+.hero-img img{width:100%;height:100%;object-fit:cover}
+.float{position:absolute;background:#fff;border-radius:14px;box-shadow:var(--shadow);padding:12px 15px;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600}
+.float.ship{top:18px;left:-14px}
+.float.pick{bottom:20px;right:-12px}
+.float .ic{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;color:#fff}
+.float .ic svg{width:18px;height:18px}
+.float small{display:block;color:var(--muted);font-weight:500;font-size:11.5px}
+
+/* section */
+.section{padding:62px 0}
+.sec-head{margin-bottom:30px}
+.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--coral-dk);font-weight:700;margin-bottom:9px}
+.sec-head h2{font-size:clamp(26px,3.6vw,40px);font-weight:800}
+.sec-head p{color:var(--muted);max-width:520px;margin-top:8px}
+
+/* product grid */
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:26px}
+.chip{padding:8px 16px;border-radius:30px;border:1.5px solid var(--line);background:#fff;font-size:13px;font-weight:600;color:var(--muted);transition:.16s}
+.chip:hover{border-color:var(--coral)}
+.chip.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:.22s}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:transparent}
+.card .thumb{aspect-ratio:1/1;overflow:hidden;background:#eef0f6;position:relative}
+.card .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .thumb img{transform:scale(1.05)}
+.card .cat-tag{position:absolute;top:10px;left:10px;background:rgba(255,255,255,.92);font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--navy);padding:4px 9px;border-radius:20px}
+.card .body{padding:14px 15px 16px;display:flex;flex-direction:column;gap:7px;flex:1}
+.card h3{font-size:16.5px;font-weight:600}
+.card .price{font-family:"Outfit";font-weight:700;font-size:18px}
+.avail{font-size:12px;display:flex;align-items:center;gap:6px;color:var(--muted)}
+.avail .pip{width:8px;height:8px;border-radius:50%}
+.in{background:var(--sage)}.out{background:#cfd3e2}
+/* fulfilment toggle */
+.ft{display:flex;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:3px;margin-top:2px}
+.ft button{flex:1;padding:7px 6px;border-radius:8px;font-size:12px;font-weight:600;color:var(--muted);transition:.15s;display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.15}
+.ft button .t{font-size:12px}
+.ft button .s{font-size:10px;font-weight:500;opacity:.8}
+.ft button.on{background:#fff;color:var(--navy);box-shadow:0 2px 6px -2px rgba(47,60,126,.3)}
+.ft button.on.pick{color:var(--coral-dk)}
+.ft button:disabled{opacity:.4;cursor:not-allowed}
+.card .add{margin-top:auto;background:var(--navy);color:#fff;border-radius:10px;padding:11px;font-weight:600;font-size:14px;transition:.16s}
+.card .add:hover{background:var(--coral)}
+
+/* store locator */
+.stores{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.store-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.store{border:1.5px solid var(--line);border-radius:14px;padding:18px;transition:.18s;position:relative}
+.store.sel{border-color:var(--coral);box-shadow:0 0 0 3px rgba(249,97,103,.13)}
+.store h4{font-size:17px;font-weight:700;margin-bottom:3px}
+.store .addr{font-size:13px;color:var(--muted);margin-bottom:10px}
+.store .stock-line{font-size:12.5px;font-weight:600;color:var(--sage);margin-bottom:14px;display:flex;align-items:center;gap:6px}
+.store .pick-btn{width:100%;padding:9px;border-radius:9px;border:1.5px solid var(--navy);color:var(--navy);font-weight:600;font-size:13px;transition:.15s}
+.store .pick-btn:hover{background:var(--navy);color:#fff}
+.store.sel .pick-btn{background:var(--coral);border-color:var(--coral);color:#fff}
+.store .selbadge{position:absolute;top:14px;right:14px;font-size:11px;font-weight:700;color:var(--coral-dk)}
+
+/* channel integration */
+.channel{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-dk) 100%);color:#fff}
+.channel .wrap{padding:64px 22px}
+.channel h2{font-size:clamp(26px,3.6vw,38px);color:#fff;text-align:center;font-weight:800}
+.channel p.cintro{text-align:center;color:#c7cbe6;max-width:560px;margin:12px auto 40px}
+.diagram{display:grid;grid-template-columns:1fr auto 1fr;gap:24px;align-items:center;max-width:880px;margin:0 auto}
+.dcol{display:flex;flex-direction:column;gap:12px}
+.dnode{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:13px;padding:15px 16px;display:flex;align-items:center;gap:12px}
+.dnode .ic{width:38px;height:38px;border-radius:10px;background:var(--coral);display:grid;place-items:center;flex-shrink:0}
+.dnode .ic svg{width:20px;height:20px;color:#fff}
+.dnode b{font-size:15px}.dnode small{display:block;color:#b9bee2;font-size:12px}
+.dhub{text-align:center}
+.dhub .core{background:var(--gold);color:var(--navy);border-radius:16px;padding:20px 18px;font-family:"Outfit";font-weight:700}
+.dhub .core .big{font-size:19px;line-height:1.15}
+.dhub .core small{display:block;font-weight:500;font-size:12px;margin-top:5px;color:var(--navy-dk)}
+.darrows{font-size:22px;color:var(--gold);margin:8px 0}
+
+/* footer */
+footer{background:#1a2150;color:#aeb4dc;padding:50px 0 26px}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:30px}
+footer h4{font-family:"Outfit";color:#fff;font-size:16px;margin-bottom:13px;font-weight:600}
+footer a{display:block;font-size:14px;padding:3px 0;color:#aeb4dc}
+footer a:hover{color:var(--gold)}
+.foot-brand .brand{color:#fff}
+.foot-bottom{border-top:1px solid #2c356b;margin-top:34px;padding-top:18px;display:flex;justify-content:space-between;gap:12px;font-size:12.5px;flex-wrap:wrap;color:#8088b8}
+
+/* scrim + cart drawer */
+.scrim{position:fixed;inset:0;background:rgba(31,37,71,.45);backdrop-filter:blur(2px);opacity:0;visibility:hidden;transition:.3s;z-index:60}
+.scrim.open{opacity:1;visibility:visible}
+.drawer{position:fixed;top:0;right:0;height:100%;width:420px;max-width:92vw;background:var(--bg);z-index:70;transform:translateX(100%);transition:transform .35s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;box-shadow:-20px 0 60px -30px rgba(0,0,0,.5)}
+.drawer.open{transform:translateX(0)}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:20px 22px 15px;border-bottom:1px solid var(--line)}
+.drawer-head h3{font-size:21px;font-weight:700}
+.x{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:20px;color:var(--ink)}
+.x:hover{background:var(--line)}
+.drawer-body{flex:1;overflow-y:auto;padding:6px 22px}
+.fgroup{margin:16px 0 4px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--navy);display:flex;align-items:center;gap:7px}
+.fgroup svg{width:15px;height:15px;color:var(--coral)}
+.fgroup .sub{font-weight:500;text-transform:none;letter-spacing:0;color:var(--muted);font-size:12px}
+.line{display:flex;gap:13px;padding:13px 0;border-bottom:1px solid var(--line)}
+.line .lt{width:64px;height:64px;border-radius:10px;overflow:hidden;flex-shrink:0;background:#eef0f6}
+.line .lt img{width:100%;height:100%;object-fit:cover}
+.line .ld{flex:1}
+.line .ld h5{font-size:14.5px;font-weight:600;font-family:"Outfit"}
+.line .ld .lmeta{font-size:12px;color:var(--muted);margin-top:1px}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:7px}
+.qty button{width:28px;height:28px;font-size:15px;color:var(--ink);background:#fff}
+.qty button:hover{background:var(--line)}
+.qty span{min-width:28px;text-align:center;font-weight:600;font-size:13.5px}
+.line .lr{text-align:right;display:flex;flex-direction:column;justify-content:space-between}
+.line .lr .lp{font-weight:700;font-family:"Outfit"}
+.rm{font-size:11.5px;color:var(--muted);text-decoration:underline;margin-top:6px}
+.rm:hover{color:var(--coral)}
+.empty{text-align:center;color:var(--muted);padding:56px 20px}
+.empty svg{width:50px;height:50px;margin:0 auto 14px;color:#cfd3e2}
+.drawer-foot{padding:18px 22px;border-top:1px solid var(--line);background:#fff}
+.srow{display:flex;justify-content:space-between;font-size:14px;margin-bottom:5px}
+.srow.tot{font-size:19px;font-weight:700;font-family:"Outfit";margin:10px 0 14px}
+.drawer-foot .btn{width:100%}
+
+/* modal (store locator quick + checkout) */
+.modal-scrim{position:fixed;inset:0;background:rgba(31,37,71,.5);backdrop-filter:blur(3px);z-index:80;display:grid;place-items:center;padding:20px;opacity:0;visibility:hidden;transition:.25s}
+.modal-scrim.open{opacity:1;visibility:visible}
+.modal{background:var(--bg);border-radius:20px;width:100%;max-width:640px;max-height:90vh;overflow-y:auto;transform:scale(.96);transition:.25s;box-shadow:var(--shadow)}
+.modal-scrim.open .modal{transform:scale(1)}
+.modal-inner{padding:26px 28px 28px;position:relative}
+.modal-close{position:absolute;top:16px;right:16px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:19px;background:#fff;border:1px solid var(--line)}
+.steps{display:flex;gap:8px;margin:6px 0 22px}
+.step{flex:1;text-align:center}
+.step .dot{width:30px;height:30px;border-radius:50%;background:var(--line);color:var(--muted);display:grid;place-items:center;margin:0 auto 6px;font-weight:700;font-size:13px;transition:.25s}
+.step.on .dot,.step.done .dot{background:var(--coral);color:#fff}
+.step small{font-size:11.5px;color:var(--muted)}
+.step.on small{color:var(--ink);font-weight:600}
+.field{margin-bottom:13px}
+.field label{display:block;font-size:12.5px;font-weight:600;margin-bottom:5px}
+.field input,.field select{width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:10px;font-family:inherit;font-size:14.5px;background:#fff;color:var(--ink)}
+.field input:focus,.field select:focus{outline:none;border-color:var(--coral)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.co-box{background:#fff;border:1px solid var(--line);border-radius:13px;padding:16px;margin-bottom:14px}
+.co-box h4{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--coral-dk);margin-bottom:10px;display:flex;align-items:center;gap:7px}
+.co-box h4 svg{width:16px;height:16px}
+.co-row{display:flex;justify-content:space-between;font-size:13.5px;padding:3px 0}
+.co-row.t{font-weight:700;font-family:"Outfit";border-top:1px solid var(--line);margin-top:7px;padding-top:9px;font-size:16px}
+.co-nav{display:flex;gap:11px;margin-top:6px}
+.co-nav .btn{flex:1}
+.confirm{text-align:center;padding:14px 8px}
+.confirm .ck{width:70px;height:70px;border-radius:50%;background:var(--sage);display:grid;place-items:center;margin:0 auto 16px}
+.confirm h2{font-size:27px;font-weight:800;margin-bottom:6px}
+.confirm p{color:var(--muted)}
+.oid{font-family:"Outfit";font-weight:700;color:var(--coral-dk);font-size:17px;margin:12px 0}
+.pickup-card{text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0;font-size:13.5px}
+.pickup-card b{font-family:"Outfit"}
+
+/* store locator modal list */
+.slist{display:flex;flex-direction:column;gap:11px}
+.srow2{display:flex;align-items:center;gap:13px;border:1.5px solid var(--line);border-radius:13px;padding:13px 15px;cursor:pointer;transition:.15s}
+.srow2:hover{border-color:var(--coral)}
+.srow2.sel{border-color:var(--coral);background:#fff5f5}
+.srow2 .pin{width:38px;height:38px;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center;flex-shrink:0}
+.srow2 .pin svg{width:18px;height:18px}
+.srow2 .si{flex:1}
+.srow2 .si b{font-family:"Outfit";font-size:15px}
+.srow2 .si small{display:block;color:var(--muted);font-size:12.5px}
+.srow2 .chk{color:var(--coral);font-weight:700;font-size:13px}
+
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(140%);background:var(--navy);color:#fff;padding:12px 22px;border-radius:30px;font-size:14px;font-weight:500;z-index:90;transition:transform .35s cubic-bezier(.4,0,.2,1);box-shadow:var(--shadow);display:flex;align-items:center;gap:9px;max-width:90vw}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.toast svg{width:18px;height:18px;color:var(--gold);flex-shrink:0}
+
+/* language toggle */
+.lang-btn{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1.5px solid var(--line);border-radius:30px;padding:8px 14px;font-size:13px;font-weight:700;color:var(--navy);transition:.16s;white-space:nowrap}
+.lang-btn:hover{border-color:var(--coral);color:var(--coral)}
+.lang-btn svg{width:16px;height:16px;color:var(--coral)}
+/* keep numbers/order ids LTR */
+.ltr-num{unicode-bidi:isolate;direction:ltr}
+
+/* ===== RTL ===== */
+[dir=rtl] body,[dir=rtl] .lang-btn{font-family:"Cairo","Inter",sans-serif}
+[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3,[dir=rtl] h4,[dir=rtl] .display,
+[dir=rtl] .brand,[dir=rtl] .card .price,[dir=rtl] .dhub .core,[dir=rtl] footer h4,
+[dir=rtl] .srow.tot,[dir=rtl] .co-row.t,[dir=rtl] .oid,[dir=rtl] .pickup-card b,
+[dir=rtl] .line .ld h5,[dir=rtl] .srow2 .si b,[dir=rtl] .qty span,[dir=rtl] .line .lr .lp{font-family:"Cairo",sans-serif}
+[dir=rtl] .brand,[dir=rtl] .foot-brand .brand{font-family:"Outfit",sans-serif}
+[dir=rtl] .nav-links{margin-left:0;margin-right:8px}
+[dir=rtl] .nav-right{margin-left:0;margin-right:auto}
+[dir=rtl] .store-pill svg,[dir=rtl] .dnode .ic,[dir=rtl] .srow2 .pin,[dir=rtl] .fgroup svg{flex-shrink:0}
+[dir=rtl] .hero p.sub,[dir=rtl] .sec-head p,[dir=rtl] .card h3,[dir=rtl] .store h4,[dir=rtl] .store .addr{text-align:right}
+[dir=rtl] .float.ship{left:auto;right:-14px}
+[dir=rtl] .float.pick{right:auto;left:-12px}
+[dir=rtl] .cart-count{right:auto;left:-3px}
+[dir=rtl] .store .selbadge{right:auto;left:14px}
+/* cart drawer slides from the left in RTL */
+[dir=rtl] .drawer{right:auto;left:0;transform:translateX(-100%);box-shadow:20px 0 60px -30px rgba(0,0,0,.5)}
+[dir=rtl] .drawer.open{transform:translateX(0)}
+[dir=rtl] .line .lr{text-align:left}
+[dir=rtl] .rm{text-align:left}
+[dir=rtl] .modal-close{right:auto;left:16px}
+[dir=rtl] .pickup-card,[dir=rtl] .field label{text-align:right}
+/* channel diagram reads right to left */
+[dir=rtl] .darrows{transform:scaleX(-1)}
+[dir=rtl] .dnode{text-align:right}
+/* RTL mobile fixes carry through media queries automatically */
+
+@media(max-width:980px){
+  .hero-grid{grid-template-columns:1fr;gap:34px}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .diagram{grid-template-columns:1fr;gap:14px}
+  .nav-links{display:none}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .float.ship{left:6px}.float.pick{right:6px}
+}
+@media(max-width:560px){
+  .grid{grid-template-columns:1fr 1fr;gap:13px}
+  .two{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr}
+  .store-pill .lbl{display:none}
+  .card h3{font-size:15px}
+  .nav{gap:8px;flex-wrap:wrap}
+  .store-pill{max-width:150px;padding:8px 11px}
+  .lang-btn{padding:7px 11px;font-size:12px}
+  .nav-right{gap:7px}
+  .store-grid{grid-template-columns:1fr}
+  .ft button .t{font-size:11px}
+}
+@media (prefers-reduced-motion: reduce){*{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<div class="ticker"><span data-i18n="ticker1">Free delivery over $75</span> &nbsp;&middot;&nbsp; <b data-i18n="ticker2">Buy online, pick up in store in 2 hours</b> &nbsp;&middot;&nbsp; <span data-i18n="ticker3">One stock, every channel</span></div>
+
+<header>
+  <div class="nav">
+    <a href="#" class="brand"><span class="o">O</span>OmniMart</a>
+    <nav class="nav-links">
+      <a href="#shop" data-i18n="navShop">Shop</a>
+      <a href="#stores" data-i18n="navStores">Stores</a>
+      <a href="#how" data-i18n="navHow">How it works</a>
+    </nav>
+    <div class="nav-right">
+      <button class="lang-btn" id="langBtn" onclick="toggleLang()" aria-label="Switch language">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18"/></svg>
+        <span id="langLabel">العربية</span>
+      </button>
+      <button class="store-pill" onclick="openStoreModal()" aria-label="Choose your store">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 21s-7-5.2-7-11a7 7 0 0 1 14 0c0 5.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        <span><span class="lbl" data-i18n="pillLbl">Your store: </span><b id="pillStore">Choose store</b></span>
+      </button>
+      <button class="cart-btn" onclick="openCart()" aria-label="Open cart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.5 13h11l2-9H6"/></svg>
+        <span class="cart-count hide" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-grid">
+    <div>
+      <span class="kicker"><span class="dot"></span> <span data-i18n="heroKicker">Clicks and bricks, unified</span></span>
+      <h1 data-i18n-html="heroH1">Buy it <em>your way.</em><br>Ship it or grab it.</h1>
+      <p class="sub" data-i18n="heroSub">OmniMart runs one live inventory across our website and every store. Order for delivery, or reserve online and pick up in store the same day.</p>
+      <div class="cta-row">
+        <button class="btn btn-primary" data-i18n="heroCta1" onclick="document.getElementById('shop').scrollIntoView()">Start shopping</button>
+        <button class="btn btn-ghost" data-i18n="heroCta2" onclick="document.getElementById('how').scrollIntoView()">How it works</button>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-img"><img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=900&q=80&auto=format&fit=crop" alt="Modern living room"></div>
+      <div class="float ship"><span class="ic" style="background:var(--navy)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 3h13v10H1zM14 7h4l3 3v3h-7"/><circle cx="6" cy="17" r="1.6"/><circle cx="18" cy="17" r="1.6"/></svg></span><div><span data-i18n="floatShip">Ship to me</span><small data-i18n="floatShipS">Free over $75</small></div></div>
+      <div class="float pick"><span class="ic" style="background:var(--coral)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9 5 3h14l2 6M4 9h16v11H4zM9 13h6"/></svg></span><div><span data-i18n="floatPick">Pickup in store</span><small data-i18n="floatPickS">Ready in 2 hours</small></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="shop">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow" data-i18n="shopEyebrow">The catalogue</div>
+      <h2 data-i18n="shopH2">Shop home and tech</h2>
+      <p><span data-i18n="shopPpre">Pick delivery or store pickup on any item. Stock shown is live for</span> <b id="shopStoreName">your selected store</b>.</p>
+    </div>
+    <div class="filters" id="filters"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="stores" id="stores">
+  <div class="wrap section" style="padding-top:54px;padding-bottom:54px">
+    <div class="sec-head">
+      <div class="eyebrow" data-i18n="storesEyebrow">Find a store</div>
+      <h2 data-i18n="storesH2">Five stores, one stockroom</h2>
+      <p data-i18n="storesP">Choose your pickup store. We show you exactly what is on the shelf right now at each branch.</p>
+    </div>
+    <div class="store-grid" id="storeGrid"></div>
+  </div>
+</section>
+
+<section class="channel" id="how">
+  <div class="wrap">
+    <h2 data-i18n="chH2">One inventory, every channel</h2>
+    <p class="cintro" data-i18n="chIntro">Our website and our stores read from the same live stock system. That is the clicks-and-bricks idea: the internet channel and the traditional stores work as one, not as rivals.</p>
+    <div class="diagram">
+      <div class="dcol">
+        <div class="dnode"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M2 9h20M7 21h10"/></svg></span><div><b data-i18n="chOnline">Online store</b><small data-i18n="chOnlineS">Web and mobile orders</small></div></div>
+        <div class="dnode"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9 5 3h14l2 6M4 9h16v11H4z"/></svg></span><div><b data-i18n="chStores">5 physical stores</b><small data-i18n="chStoresS">Walk-in and pickup</small></div></div>
+      </div>
+      <div class="dhub">
+        <div class="darrows">&#8594;</div>
+        <div class="core"><div class="big" data-i18n="chCore">Unified live inventory</div><small data-i18n="chCoreS">One source of truth</small></div>
+        <div class="darrows">&#8594;</div>
+      </div>
+      <div class="dcol">
+        <div class="dnode"><span class="ic" style="background:var(--navy)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 3h13v10H1zM14 7h4l3 3v3h-7"/><circle cx="6" cy="17" r="1.6"/><circle cx="18" cy="17" r="1.6"/></svg></span><div><b data-i18n="chShip">Ship to door</b><small data-i18n="chShipS">Pulled from any stock</small></div></div>
+        <div class="dnode"><span class="ic" style="background:var(--navy)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg></span><div><b data-i18n="chPick">Pick up in store</b><small data-i18n="chPickS">Reserved from shelf stock</small></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="#" class="brand"><span class="o">O</span>OmniMart</a>
+        <p style="margin-top:12px;max-width:300px;font-size:14px" data-i18n="footTag">Home and tech for every room, online and on the high street. One stock, every channel.</p>
+      </div>
+      <div><h4 data-i18n="footShop">Shop</h4><a href="#shop" data-i18n="footFurniture">Furniture</a><a href="#shop" data-i18n="footKitchen">Kitchen</a><a href="#shop" data-i18n="footTech">Tech</a><a href="#shop" data-i18n="footDecor">Decor</a></div>
+      <div><h4 data-i18n="footChannels">Channels</h4><a href="#stores" data-i18n="footLocator">Store locator</a><a href="#how" data-i18n="footPickup">Pickup</a><a href="#shop" data-i18n="footDelivery">Delivery</a><a href="#how" data-i18n="footHow">How it works</a></div>
+      <div><h4 data-i18n="footHelp">Help</h4><a href="#" data-i18n="footShipping">Shipping</a><a href="#" data-i18n="footReturns">Returns</a><a href="#" data-i18n="footContact">Contact</a><a href="#" data-i18n="footFaq">FAQ</a></div>
+    </div>
+    <div class="foot-bottom">
+      <span data-i18n="footCopy">&copy; 2024 OmniMart. A demonstration storefront.</span>
+      <span data-i18n="footBottomR">Clicks and bricks &middot; omnichannel retail</span>
+    </div>
+  </div>
+</footer>
+
+<!-- cart drawer -->
+<div class="scrim" id="scrim" onclick="closeCart()"></div>
+<aside class="drawer" id="drawer" aria-label="Shopping cart">
+  <div class="drawer-head"><h3 data-i18n="cartTitle">Your cart</h3><button class="x" onclick="closeCart()" aria-label="Close">&times;</button></div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot" id="cartFoot"></div>
+</aside>
+
+<!-- modal -->
+<div class="modal-scrim" id="modalScrim"><div class="modal" id="modal" role="dialog" aria-modal="true"></div></div>
+
+<!-- toast -->
+<div class="toast" id="toast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg><span id="toastMsg">Done</span></div>
+
+<script>
+/* ============ DATA ============ */
+const IMG = id => "https://images.unsplash.com/photo-"+id+"?w=800&q=80&auto=format&fit=crop";
+const STORES = [
+  {id:"st1",name:"Downtown Cairo",addr:"26 Talaat Harb St, Cairo",hours:"10:00 to 22:00",
+    name_ar:"وسط القاهرة",addr_ar:"26 شارع طلعت حرب، القاهرة",hours_ar:"من 10:00 إلى 22:00"},
+  {id:"st2",name:"Zamalek",addr:"12 Brazil St, Zamalek",hours:"10:00 to 23:00",
+    name_ar:"الزمالك",addr_ar:"12 شارع البرازيل، الزمالك",hours_ar:"من 10:00 إلى 23:00"},
+  {id:"st3",name:"New Cairo",addr:"Point 90 Mall, 5th Settlement",hours:"10:00 to 24:00",
+    name_ar:"القاهرة الجديدة",addr_ar:"مول بوينت 90، التجمع الخامس",hours_ar:"من 10:00 إلى 24:00"},
+  {id:"st4",name:"Giza Square",addr:"8 El Haram St, Giza",hours:"10:00 to 22:00",
+    name_ar:"ميدان الجيزة",addr_ar:"8 شارع الهرم، الجيزة",hours_ar:"من 10:00 إلى 22:00"},
+  {id:"st5",name:"Alexandria",addr:"45 Fouad St, Alexandria",hours:"10:00 to 22:00",
+    name_ar:"الإسكندرية",addr_ar:"45 شارع فؤاد، الإسكندرية",hours_ar:"من 10:00 إلى 22:00"}
+];
+// stock[storeId] = units on the shelf at that store; online = available to ship
+const PRODUCTS = [
+  {id:"om01",name:"Halsey 3-Seat Sofa",name_ar:"كنبة هالسي ثلاثية المقاعد",cat:"Furniture",price:899,img:IMG("1555041469-a586c61ea9bc"),pal:"#3f6b5e",online:true,stock:{st1:2,st2:0,st3:3,st4:1,st5:0}},
+  {id:"om02",name:"Pivot Studio Lamp",name_ar:"مصباح بيفوت ستوديو",cat:"Lighting",price:79,img:IMG("1507473885765-e6ed057f782c"),pal:"#d9d9de",online:true,stock:{st1:6,st2:4,st3:8,st4:0,st5:5}},
+  {id:"om03",name:"Crema Espresso Maker",name_ar:"ماكينة إسبريسو كريما",cat:"Kitchen",price:289,img:IMG("1608354580875-30bd4168b351"),pal:"#5b4636",online:true,stock:{st1:3,st2:2,st3:0,st4:4,st5:1}},
+  {id:"om04",name:"Chef 8-Piece Cookware",name_ar:"طقم طهي شيف 8 قطع",cat:"Kitchen",price:179,img:IMG("1518291344630-4857135fb581"),pal:"#1fb6c9",online:true,stock:{st1:0,st2:5,st3:7,st4:2,st5:3}},
+  {id:"om05",name:"Linden Oak Bookshelf",name_ar:"مكتبة ليندن خشب البلوط",cat:"Furniture",price:329,img:IMG("1593430980369-68efc5a5eb34"),pal:"#b08a5a",online:true,stock:{st1:1,st2:0,st3:2,st4:0,st5:0}},
+  {id:"om06",name:"Anatolia Area Rug",name_ar:"سجادة أناتوليا",cat:"Decor",price:249,img:IMG("1572123979839-3749e9973aba"),pal:"#3a3550",online:true,stock:{st1:4,st2:3,st3:5,st4:2,st5:6}},
+  {id:"om07",name:"Artisan Stand Mixer",name_ar:"خلاط أرتيزان بحامل",cat:"Kitchen",price:399,img:IMG("1595644258096-69155da290fd"),pal:"#2b2b2b",online:true,stock:{st1:2,st2:1,st3:3,st4:0,st5:2}},
+  {id:"om08",name:"Aurora Over-Ear Headphones",name_ar:"سماعات أورورا فوق الأذن",cat:"Tech",price:149,img:IMG("1505740420928-5e560c06d30e"),pal:"#e0b020",online:true,stock:{st1:9,st2:7,st3:12,st4:6,st5:8}},
+  {id:"om09",name:"Wren Dining Chair",name_ar:"كرسي طعام رين",cat:"Furniture",price:119,img:IMG("1598300042247-d088f8ab3a91"),pal:"#cfcdc9",online:true,stock:{st1:0,st2:0,st3:4,st4:2,st5:0}},
+  {id:"om10",name:"Ficus Living Plant",name_ar:"نبتة الفيكس الحية",cat:"Decor",price:45,img:IMG("1669392597221-bbfd4b6e13ff"),pal:"#2f5d3a",online:false,stock:{st1:5,st2:3,st3:6,st4:4,st5:2}}
+];
+const CAT_AR = {Furniture:"أثاث",Lighting:"إضاءة",Kitchen:"مطبخ",Decor:"ديكور",Tech:"تقنية"};
+
+/* ============ STATE ============ */
+let cart = JSON.parse(localStorage.getItem("omni_cart")||"[]");
+let selStore = localStorage.getItem("omni_store")||null;   // chosen pickup store id
+let fulfill = JSON.parse(localStorage.getItem("omni_fulfill")||"{}"); // {productId: 'ship'|'pickup'}
+let activeCat = "all";
+const fmt = n => `<span class="ltr-num">$${n.toLocaleString("en-US")}</span>`;
+const storeById = id => STORES.find(s=>s.id===id);
+
+/* ============ I18N ============ */
+let lang = localStorage.getItem("omni_lang") || "en";
+const T = {
+  en:{
+    ticker1:"Free delivery over $75", ticker2:"Buy online, pick up in store in 2 hours", ticker3:"One stock, every channel",
+    navShop:"Shop", navStores:"Stores", navHow:"How it works",
+    pillLbl:"Your store: ", pillChoose:"Choose store",
+    heroKicker:"Clicks and bricks, unified", heroH1:'Buy it <em>your way.</em><br>Ship it or grab it.',
+    heroSub:"OmniMart runs one live inventory across our website and every store. Order for delivery, or reserve online and pick up in store the same day.",
+    heroCta1:"Start shopping", heroCta2:"How it works",
+    floatShip:"Ship to me", floatShipS:"Free over $75", floatPick:"Pickup in store", floatPickS:"Ready in 2 hours",
+    shopEyebrow:"The catalogue", shopH2:"Shop home and tech", shopPpre:"Pick delivery or store pickup on any item. Stock shown is live for", shopStoreFallback:"your selected store",
+    storesEyebrow:"Find a store", storesH2:"Five stores, one stockroom", storesP:"Choose your pickup store. We show you exactly what is on the shelf right now at each branch.",
+    chH2:"One inventory, every channel", chIntro:"Our website and our stores read from the same live stock system. That is the clicks-and-bricks idea: the internet channel and the traditional stores work as one, not as rivals.",
+    chOnline:"Online store", chOnlineS:"Web and mobile orders", chStores:"5 physical stores", chStoresS:"Walk-in and pickup",
+    chCore:"Unified live inventory", chCoreS:"One source of truth", chShip:"Ship to door", chShipS:"Pulled from any stock", chPick:"Pick up in store", chPickS:"Reserved from shelf stock",
+    footTag:"Home and tech for every room, online and on the high street. One stock, every channel.",
+    footShop:"Shop", footFurniture:"Furniture", footKitchen:"Kitchen", footTech:"Tech", footDecor:"Decor",
+    footChannels:"Channels", footLocator:"Store locator", footPickup:"Pickup", footDelivery:"Delivery", footHow:"How it works",
+    footHelp:"Help", footShipping:"Shipping", footReturns:"Returns", footContact:"Contact", footFaq:"FAQ",
+    footCopy:"© 2024 OmniMart. A demonstration storefront.", footBottomR:"Clicks and bricks · omnichannel retail",
+    cartTitle:"Your cart",
+    allProducts:"All products",
+    selStock:"Select a store to see pickup stock",
+    inStockAt:(n,s)=>`${n} in stock at ${s}`, outAt:s=>`Out of stock at ${s}`,
+    shipTo:"Ship to me", delivered:"Delivered", unavailable:"Unavailable",
+    pickup:"Pickup", pickAStore:"Pick a store", ready2h:"Ready in 2h", noStock:"No stock",
+    addToCart:"Add to cart",
+    onShelf:(n,m)=>`${n} of ${m} items on the shelf`, pickHere:"Pick up here", yourPickup:"Your pickup store", selected:"Selected",
+    modalEyebrow:"Choose your store", modalH:"Where will you pick up?", modalSub:"Stock is shown live per store. You can still choose delivery on any item.",
+    inStockShort:(n,m)=>`${n}/${m} in store`,
+    chooseStoreFirst:"Choose a pickup store first", pickupOnlyChoose:"This item is pickup only, choose a store", pickupOnly:"This item is store pickup only",
+    reservedAt:(name,s)=>`${name} reserved at ${s}`, addedDelivery:name=>`${name} added for delivery`, outAtToast:s=>`Out of stock at ${s}`,
+    storeSetTo:s=>`Pickup store set to ${s}`,
+    emptyCart:"Your cart is empty.", emptyHint:"Add an item and choose delivery or pickup.",
+    groupShip:"Ship to me", groupShipSub:"· delivery", groupPickup:"Pickup",
+    deliveryToAddr:"Delivery to your address", pickupAt:s=>`Pickup at ${s}`,
+    remove:"Remove", subtotal:"Subtotal", delivery:"Delivery", deliveryPickupOnly:"Delivery (pickup only)", free:"Free", total:"Total", checkout:"Checkout",
+    stReview:"Review", stDetails:"Details", stDone:"Done",
+    coPickupH:"Pickup in store", coReady:"Ready for collection in about 2 hours", coShipH:"Ship to me",
+    keepShopping:"Keep shopping", continue:"Continue",
+    coContact:"Your contact", coName:"Full name", coNamePh:"Amira Sabri", coPhone:"Phone", coPhonePh:"0100 000 0000", coEmail:"Email", coEmailPh:"you@example.com",
+    coAddrH:"Delivery address", coAddr:"Address", coAddrPh:"14 Nile Corniche", coCity:"City", coCityPh:"Cairo", coGov:"Governorate",
+    govCairo:"Cairo", govGiza:"Giza", govAlex:"Alexandria", govOther:"Other",
+    coPickupOnlyH:"Pickup only", coPickupOnlyT:"No delivery needed. Bring your order number and ID to the store.",
+    back:"Back", placeOrder:"Place order",
+    orderPlaced:"Order placed", orderConfirm:"A confirmation has been sent to your email.",
+    confPickup:"Pickup", confDelivery:"Delivery", readyAbout2h:"Ready in about 2 hours",
+    onTheWay:n=>`${n} item${n>1?"s":""} on the way to your address.`,
+    continueShopping:"Continue shopping",
+    emptyToast:"Your cart is empty", enterName:"Please enter your name", validEmail:"Enter a valid email", enterAddr:"Enter a delivery address",
+    orderId:"Order OM-"
+  },
+  ar:{
+    ticker1:"توصيل مجاني للطلبات فوق 75 دولاراً", ticker2:"اشترِ عبر الإنترنت واستلم من المتجر خلال ساعتين", ticker3:"مخزون واحد، عبر كل القنوات",
+    navShop:"تسوق", navStores:"المتاجر", navHow:"كيف تعمل",
+    pillLbl:"متجرك: ", pillChoose:"اختر متجراً",
+    heroKicker:"الإنترنت والمتاجر، موحّدة", heroH1:'اشترِ <em>بطريقتك.</em><br>وصّله أو استلمه بنفسك.',
+    heroSub:"تدير أومنيمارت مخزوناً حياً واحداً عبر موقعنا وكل متاجرنا. اطلب للتوصيل، أو احجز عبر الإنترنت واستلم من المتجر في اليوم نفسه.",
+    heroCta1:"ابدأ التسوق", heroCta2:"كيف تعمل",
+    floatShip:"وصّله إليّ", floatShipS:"مجاني فوق 75 دولاراً", floatPick:"استلام من المتجر", floatPickS:"جاهز خلال ساعتين",
+    shopEyebrow:"الكتالوج", shopH2:"تسوق للمنزل والتقنية", shopPpre:"اختر التوصيل أو الاستلام من المتجر لأي منتج. المخزون المعروض حي لـ", shopStoreFallback:"متجرك المختار",
+    storesEyebrow:"اعثر على متجر", storesH2:"خمسة متاجر، مخزن واحد", storesP:"اختر متجر الاستلام. نعرض لك بالضبط ما هو متوفر على الرف الآن في كل فرع.",
+    chH2:"مخزون واحد، عبر كل القنوات", chIntro:"يقرأ موقعنا ومتاجرنا من نظام المخزون الحي نفسه. هذه هي فكرة دمج الإنترنت والمتاجر: قناة الإنترنت والمتاجر التقليدية تعملان كوحدة واحدة، لا كمنافسين.",
+    chOnline:"المتجر الإلكتروني", chOnlineS:"طلبات الويب والجوال", chStores:"5 متاجر فعلية", chStoresS:"الدخول والاستلام",
+    chCore:"مخزون حي موحّد", chCoreS:"مصدر واحد موثوق", chShip:"التوصيل إلى الباب", chShipS:"يُسحب من أي مخزون", chPick:"الاستلام من المتجر", chPickS:"محجوز من مخزون الرف",
+    footTag:"منزل وتقنية لكل غرفة، عبر الإنترنت وفي الشارع التجاري. مخزون واحد، عبر كل القنوات.",
+    footShop:"تسوق", footFurniture:"أثاث", footKitchen:"مطبخ", footTech:"تقنية", footDecor:"ديكور",
+    footChannels:"القنوات", footLocator:"دليل المتاجر", footPickup:"الاستلام", footDelivery:"التوصيل", footHow:"كيف تعمل",
+    footHelp:"المساعدة", footShipping:"الشحن", footReturns:"الإرجاع", footContact:"اتصل بنا", footFaq:"الأسئلة الشائعة",
+    footCopy:"© 2024 أومنيمارت. واجهة متجر توضيحية.", footBottomR:"الإنترنت والمتاجر · تجزئة متعددة القنوات",
+    cartTitle:"سلتك",
+    allProducts:"كل المنتجات",
+    selStock:"اختر متجراً لعرض مخزون الاستلام",
+    inStockAt:(n,s)=>`${n} متوفر في ${s}`, outAt:s=>`غير متوفر في ${s}`,
+    shipTo:"وصّله إليّ", delivered:"يُوصَّل", unavailable:"غير متاح",
+    pickup:"استلام", pickAStore:"اختر متجراً", ready2h:"جاهز خلال ساعتين", noStock:"لا يوجد مخزون",
+    addToCart:"أضف إلى السلة",
+    onShelf:(n,m)=>`${n} من ${m} منتجاً على الرف`, pickHere:"استلم من هنا", yourPickup:"متجر استلامك", selected:"مُختار",
+    modalEyebrow:"اختر متجرك", modalH:"من أين ستستلم طلبك؟", modalSub:"المخزون معروض حياً لكل متجر. لا يزال بإمكانك اختيار التوصيل لأي منتج.",
+    inStockShort:(n,m)=>`${n}/${m} في المتجر`,
+    chooseStoreFirst:"اختر متجر استلام أولاً", pickupOnlyChoose:"هذا المنتج للاستلام فقط، اختر متجراً", pickupOnly:"هذا المنتج متاح للاستلام من المتجر فقط",
+    reservedAt:(name,s)=>`تم حجز ${name} في ${s}`, addedDelivery:name=>`تمت إضافة ${name} للتوصيل`, outAtToast:s=>`غير متوفر في ${s}`,
+    storeSetTo:s=>`تم تعيين متجر الاستلام إلى ${s}`,
+    emptyCart:"سلتك فارغة.", emptyHint:"أضف منتجاً واختر التوصيل أو الاستلام.",
+    groupShip:"وصّله إليّ", groupShipSub:"· توصيل", groupPickup:"استلام",
+    deliveryToAddr:"التوصيل إلى عنوانك", pickupAt:s=>`الاستلام من ${s}`,
+    remove:"إزالة", subtotal:"المجموع الفرعي", delivery:"التوصيل", deliveryPickupOnly:"التوصيل (استلام فقط)", free:"مجاني", total:"الإجمالي", checkout:"إتمام الشراء",
+    stReview:"مراجعة", stDetails:"البيانات", stDone:"تم",
+    coPickupH:"الاستلام من المتجر", coReady:"جاهز للاستلام خلال ساعتين تقريباً", coShipH:"وصّله إليّ",
+    keepShopping:"تابع التسوق", continue:"متابعة",
+    coContact:"بيانات التواصل", coName:"الاسم الكامل", coNamePh:"أميرة صبري", coPhone:"الهاتف", coPhonePh:"0100 000 0000", coEmail:"البريد الإلكتروني", coEmailPh:"you@example.com",
+    coAddrH:"عنوان التوصيل", coAddr:"العنوان", coAddrPh:"14 كورنيش النيل", coCity:"المدينة", coCityPh:"القاهرة", coGov:"المحافظة",
+    govCairo:"القاهرة", govGiza:"الجيزة", govAlex:"الإسكندرية", govOther:"أخرى",
+    coPickupOnlyH:"استلام فقط", coPickupOnlyT:"لا حاجة للتوصيل. أحضر رقم طلبك وبطاقة هويتك إلى المتجر.",
+    back:"رجوع", placeOrder:"تأكيد الطلب",
+    orderPlaced:"تم تأكيد الطلب", orderConfirm:"تم إرسال تأكيد إلى بريدك الإلكتروني.",
+    confPickup:"الاستلام", confDelivery:"التوصيل", readyAbout2h:"جاهز خلال ساعتين تقريباً",
+    onTheWay:n=>`${n} منتج في طريقه إلى عنوانك.`,
+    continueShopping:"تابع التسوق",
+    emptyToast:"سلتك فارغة", enterName:"الرجاء إدخال اسمك", validEmail:"أدخل بريداً إلكترونياً صحيحاً", enterAddr:"أدخل عنوان التوصيل",
+    orderId:"طلب OM-"
+  }
+};
+const t = k => T[lang][k];
+const pName = p => lang==="ar" ? p.name_ar : p.name;
+const pCat  = c => lang==="ar" ? (CAT_AR[c]||c) : c;
+const sName = s => lang==="ar" ? s.name_ar : s.name;
+const sAddr = s => lang==="ar" ? s.addr_ar : s.addr;
+const sHours = s => lang==="ar" ? s.hours_ar : s.hours;
+
+function applyStatic(){
+  document.querySelectorAll("[data-i18n]").forEach(el=>{
+    const v=T[lang][el.getAttribute("data-i18n")];
+    if(v!==undefined) el.textContent=v;
+  });
+  document.querySelectorAll("[data-i18n-html]").forEach(el=>{
+    const v=T[lang][el.getAttribute("data-i18n-html")];
+    if(v!==undefined) el.innerHTML=v;
+  });
+}
+function setLang(l){
+  lang=l; localStorage.setItem("omni_lang",l);
+  const html=document.documentElement;
+  if(l==="ar"){html.lang="ar";html.dir="rtl";} else {html.lang="en";html.dir="ltr";}
+  document.getElementById("langLabel").textContent = l==="ar" ? "English" : "العربية";
+  applyStatic();
+  refreshStoreUI(); renderFilters(); renderGrid(); renderStores(); renderCart();
+  // re-render any open overlay
+  if(document.getElementById("modalScrim").classList.contains("open")){
+    if(coOpen) renderCheckout(); else openStoreModal();
+  }
+}
+function toggleLang(){ setLang(lang==="ar"?"en":"ar"); }
+
+/* ============ RENDER ============ */
+function cats(){return ["all",...new Set(PRODUCTS.map(p=>p.cat))];}
+function renderFilters(){
+  document.getElementById("filters").innerHTML = cats().map(c=>
+    `<button class="chip ${c===activeCat?'active':''}" onclick="setCat('${c}')">${c==='all'?t('allProducts'):pCat(c)}</button>`).join("");
+}
+function setCat(c){activeCat=c;renderFilters();renderGrid();}
+
+function stockAt(p){ return selStore ? (p.stock[selStore]||0) : 0; }
+function defaultFulfill(p){
+  // if a store is chosen and it has stock, default to whatever the user picked, else ship
+  return fulfill[p.id] || "ship";
+}
+function renderGrid(){
+  const list = PRODUCTS.filter(p=>activeCat==="all"||p.cat===activeCat);
+  document.getElementById("grid").innerHTML = list.map(p=>{
+    const ff = defaultFulfill(p);
+    const st = stockAt(p);
+    const pickupOk = selStore && st>0;
+    const stNum=`<span class="ltr-num">${st}</span>`;
+    const avail = !selStore
+        ? `<span class="pip out"></span>${t('selStock')}`
+        : (st>0 ? `<span class="pip in"></span>${t('inStockAt')(stNum,sName(storeById(selStore)))}`
+                : `<span class="pip out"></span>${t('outAt')(sName(storeById(selStore)))}`);
+    return `<article class="card">
+      <div class="thumb"><span class="cat-tag">${pCat(p.cat)}</span>
+        <img src="${p.img}" alt="${pName(p)}" loading="lazy" referrerpolicy="no-referrer" style="background:${p.pal}" onerror="this.style.background='${p.pal}';this.removeAttribute('src')"></div>
+      <div class="body">
+        <h3>${pName(p)}</h3>
+        <div class="price">${fmt(p.price)}</div>
+        <div class="avail">${avail}</div>
+        <div class="ft">
+          <button class="${ff==='ship'?'on':''}" ${p.online?'':'disabled'} onclick="setFulfill('${p.id}','ship')">
+            <span class="t">${t('shipTo')}</span><span class="s">${p.online?t('delivered'):t('unavailable')}</span></button>
+          <button class="pick ${ff==='pickup'?'on pick':''}" ${pickupOk?'':'disabled'} onclick="setFulfill('${p.id}','pickup')">
+            <span class="t">${t('pickup')}</span><span class="s">${!selStore?t('pickAStore'):(st>0?t('ready2h'):t('noStock'))}</span></button>
+        </div>
+        <button class="add" onclick="addToCart('${p.id}')">${t('addToCart')}</button>
+      </div>
+    </article>`;
+  }).join("");
+}
+function setFulfill(id,mode){
+  const p=PRODUCTS.find(x=>x.id===id);
+  if(mode==='pickup' && (!selStore || stockAt(p)<=0)){ if(!selStore){openStoreModal();toast(t('chooseStoreFirst'));} return; }
+  if(mode==='ship' && !p.online){ toast(t('pickupOnly')); return; }
+  fulfill[id]=mode; localStorage.setItem("omni_fulfill",JSON.stringify(fulfill));
+  renderGrid();
+}
+
+function renderStores(){
+  const total = PRODUCTS.length;
+  document.getElementById("storeGrid").innerHTML = STORES.map(s=>{
+    const inStock = PRODUCTS.filter(p=>(p.stock[s.id]||0)>0).length;
+    const sel = s.id===selStore;
+    return `<div class="store ${sel?'sel':''}">
+      ${sel?'<span class="selbadge">'+t('selected')+'</span>':''}
+      <h4>${sName(s)}</h4>
+      <div class="addr">${sAddr(s)}<br><span class="ltr-num">${sHours(s)}</span></div>
+      <div class="stock-line"><span class="pip in"></span>${t('onShelf')(`<span class="ltr-num">${inStock}</span>`,`<span class="ltr-num">${total}</span>`)}</div>
+      <button class="pick-btn" onclick="selectStore('${s.id}')">${sel?t('yourPickup'):t('pickHere')}</button>
+    </div>`;
+  }).join("");
+}
+function selectStore(id){
+  selStore=id; localStorage.setItem("omni_store",id);
+  refreshStoreUI();
+  toast(t('storeSetTo')(sName(storeById(id))));
+  renderStores();renderGrid();renderCart();
+}
+function refreshStoreUI(){
+  document.getElementById("pillStore").textContent = selStore?sName(storeById(selStore)):t('pillChoose');
+  document.getElementById("shopStoreName").textContent = selStore?sName(storeById(selStore)):t('shopStoreFallback');
+}
+
+/* ============ STORE MODAL ============ */
+function openStoreModal(){
+  coOpen=false;
+  document.getElementById("modal").innerHTML = `<div class="modal-inner">
+    <button class="modal-close" onclick="closeModal()" aria-label="Close">&times;</button>
+    <div class="eyebrow">${t('modalEyebrow')}</div>
+    <h2 style="font-size:24px;margin-bottom:6px">${t('modalH')}</h2>
+    <p style="color:var(--muted);font-size:14px;margin-bottom:18px">${t('modalSub')}</p>
+    <div class="slist">${STORES.map(s=>{
+      const inStock=PRODUCTS.filter(p=>(p.stock[s.id]||0)>0).length;
+      return `<div class="srow2 ${s.id===selStore?'sel':''}" onclick="selectStore('${s.id}');closeModal()">
+        <span class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 21s-7-5.2-7-11a7 7 0 0 1 14 0c0 5.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+        <div class="si"><b>${sName(s)}</b><small>${sAddr(s)} &middot; ${t('inStockShort')(`<span class="ltr-num">${inStock}</span>`,`<span class="ltr-num">${PRODUCTS.length}</span>`)}</small></div>
+        ${s.id===selStore?'<span class="chk">'+t('selected')+'</span>':''}
+      </div>`;}).join("")}</div>
+  </div>`;
+  openModal();
+}
+
+/* ============ CART ============ */
+function addToCart(id){
+  const p=PRODUCTS.find(x=>x.id===id);
+  let mode=defaultFulfill(p);
+  if(mode==='pickup' && (!selStore || stockAt(p)<=0)) mode='ship';
+  if(mode==='ship' && !p.online){
+    if(!selStore){ openStoreModal(); toast(t('pickupOnlyChoose')); return; }
+    if(stockAt(p)<=0){ toast(t('outAtToast')(sName(storeById(selStore)))); return; }
+    mode='pickup';
+  }
+  const store = mode==='pickup'?selStore:null;
+  const key=id+"|"+mode+"|"+(store||"");
+  const ex=cart.find(c=>c.key===key);
+  if(ex)ex.qty++; else cart.push({key,id,mode,store,qty:1});
+  persist();
+  toast(mode==='pickup'?t('reservedAt')(pName(p),sName(storeById(store))):t('addedDelivery')(pName(p)));
+  bump();
+}
+function persist(){localStorage.setItem("omni_cart",JSON.stringify(cart));renderCart();updateCount();}
+function updateCount(){const n=cart.reduce((s,c)=>s+c.qty,0);const el=document.getElementById("cartCount");el.textContent=n;el.classList.toggle("hide",n===0);}
+function bump(){const el=document.getElementById("cartCount");el.style.transform="scale(1.4)";setTimeout(()=>el.style.transform="",200);}
+function changeQty(key,d){const c=cart.find(x=>x.key===key);if(!c)return;c.qty+=d;if(c.qty<=0)cart=cart.filter(x=>x.key!==key);persist();}
+function removeLine(key){cart=cart.filter(x=>x.key!==key);persist();}
+function shipItems(){return cart.filter(c=>c.mode==='ship');}
+function pickItems(){return cart.filter(c=>c.mode==='pickup');}
+function cartTotal(){return cart.reduce((s,c)=>s+PRODUCTS.find(p=>p.id===c.id).price*c.qty,0);}
+function lineHTML(c){
+  const p=PRODUCTS.find(x=>x.id===c.id);
+  return `<div class="line">
+    <div class="lt"><img src="${p.img}" alt="${pName(p)}" referrerpolicy="no-referrer" style="background:${p.pal}" onerror="this.style.background='${p.pal}';this.removeAttribute('src')"></div>
+    <div class="ld"><h5>${pName(p)}</h5>
+      <div class="lmeta">${c.mode==='pickup'?t('pickupAt')(sName(storeById(c.store))):t('deliveryToAddr')}</div>
+      <div class="qty"><button onclick="changeQty('${c.key}',-1)" aria-label="Decrease">&minus;</button><span class="ltr-num">${c.qty}</span><button onclick="changeQty('${c.key}',1)" aria-label="Increase">+</button></div>
+    </div>
+    <div class="lr"><span class="lp">${fmt(p.price*c.qty)}</span><button class="rm" onclick="removeLine('${c.key}')">${t('remove')}</button></div>
+  </div>`;
+}
+function renderCart(){
+  const body=document.getElementById("cartBody"), foot=document.getElementById("cartFoot");
+  if(cart.length===0){
+    body.innerHTML=`<div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.5 13h11l2-9H6"/></svg><p>${t('emptyCart')}</p><p style="font-size:13px;margin-top:6px">${t('emptyHint')}</p></div>`;
+    foot.innerHTML=""; return;
+  }
+  const ship=shipItems(), pick=pickItems();
+  let html="";
+  if(ship.length){html+=`<div class="fgroup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 3h13v10H1zM14 7h4l3 3v3h-7"/><circle cx="6" cy="17" r="1.6"/><circle cx="18" cy="17" r="1.6"/></svg> ${t('groupShip')} <span class="sub">${t('groupShipSub')}</span></div>`+ship.map(lineHTML).join("");}
+  if(pick.length){
+    const byStore={}; pick.forEach(c=>{(byStore[c.store]=byStore[c.store]||[]).push(c);});
+    Object.keys(byStore).forEach(sid=>{
+      html+=`<div class="fgroup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9 5 3h14l2 6M4 9h16v11H4z"/></svg> ${t('groupPickup')} <span class="sub">&middot; ${sName(storeById(sid))}</span></div>`+byStore[sid].map(lineHTML).join("");
+    });
+  }
+  body.innerHTML=html;
+  const total=cartTotal();
+  const ship_total=shipItems().reduce((s,c)=>s+PRODUCTS.find(p=>p.id===c.id).price*c.qty,0);
+  const delivery= ship.length===0?0:(ship_total>=75?0:8);
+  foot.innerHTML=`
+    <div class="srow"><span>${t('subtotal')}</span><span>${fmt(total)}</span></div>
+    <div class="srow"><span>${ship.length===0?t('deliveryPickupOnly'):t('delivery')}</span><span>${delivery===0?t('free'):fmt(delivery)}</span></div>
+    <div class="srow tot"><span>${t('total')}</span><span>${fmt(total+delivery)}</span></div>
+    <button class="btn btn-primary" onclick="startCheckout()">${t('checkout')}</button>`;
+}
+function openCart(){document.getElementById("drawer").classList.add("open");document.getElementById("scrim").classList.add("open");document.body.style.overflow="hidden";}
+function closeCart(){document.getElementById("drawer").classList.remove("open");document.getElementById("scrim").classList.remove("open");document.body.style.overflow="";}
+
+/* ============ MODAL helpers ============ */
+function openModal(){document.getElementById("modalScrim").classList.add("open");document.body.style.overflow="hidden";}
+function closeModal(){document.getElementById("modalScrim").classList.remove("open");coOpen=false;if(!document.getElementById("drawer").classList.contains("open"))document.body.style.overflow="";}
+document.getElementById("modalScrim").addEventListener("click",e=>{if(e.target.id==="modalScrim")closeModal();});
+
+/* ============ CHECKOUT ============ */
+let coStep=1; let coOpen=false;
+function startCheckout(){ if(cart.length===0){toast(t('emptyToast'));return;} closeCart(); coStep=1; coOpen=true; renderCheckout(); openModal(); }
+function renderCheckout(){
+  const total=cartTotal();
+  const ship=shipItems(), pick=pickItems();
+  const ship_total=ship.reduce((s,c)=>s+PRODUCTS.find(p=>p.id===c.id).price*c.qty,0);
+  const delivery= ship.length===0?0:(ship_total>=75?0:8);
+  const needShip = ship.length>0;
+  const m=document.getElementById("modal");
+  m.innerHTML = `<div class="modal-inner">
+    <button class="modal-close" onclick="closeModal()" aria-label="Close">&times;</button>
+    <div class="steps">
+      ${[t('stReview'),t('stDetails'),t('stDone')].map((s,i)=>`<div class="step ${coStep>i+1?'done':''} ${coStep===i+1?'on':''}"><div class="dot">${coStep>i+1?'&#10003;':'<span class="ltr-num">'+(i+1)+'</span>'}</div><small>${s}</small></div>`).join("")}
+    </div>
+    ${coStep===1?`
+      ${pick.length?`<div class="co-box"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9 5 3h14l2 6M4 9h16v11H4z"/></svg> ${t('coPickupH')}</h4>
+        ${(()=>{const bs={};pick.forEach(c=>{(bs[c.store]=bs[c.store]||[]).push(c);});return Object.keys(bs).map(sid=>`<div style="margin-bottom:8px"><b style="font-family:inherit;font-weight:700">${sName(storeById(sid))}</b> <small style="color:var(--muted)">${sAddr(storeById(sid))}</small><br>${bs[sid].map(c=>{const p=PRODUCTS.find(x=>x.id===c.id);return `<span class="co-row"><span>${pName(p)} <span class="ltr-num">&times;${c.qty}</span></span><span>${fmt(p.price*c.qty)}</span></span>`;}).join("")}</div>`).join("");})()}
+        <div style="font-size:12.5px;color:var(--sage);font-weight:600">${t('coReady')}</div></div>`:""}
+      ${ship.length?`<div class="co-box"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 3h13v10H1zM14 7h4l3 3v3h-7"/><circle cx="6" cy="17" r="1.6"/><circle cx="18" cy="17" r="1.6"/></svg> ${t('coShipH')}</h4>
+        ${ship.map(c=>{const p=PRODUCTS.find(x=>x.id===c.id);return `<span class="co-row"><span>${pName(p)} <span class="ltr-num">&times;${c.qty}</span></span><span>${fmt(p.price*c.qty)}</span></span>`;}).join("")}</div>`:""}
+      <div class="co-box"><div class="co-row"><span>${t('subtotal')}</span><span>${fmt(total)}</span></div><div class="co-row"><span>${t('delivery')}</span><span>${delivery===0?t('free'):fmt(delivery)}</span></div><div class="co-row t"><span>${t('total')}</span><span>${fmt(total+delivery)}</span></div></div>
+      <div class="co-nav"><button class="btn btn-ghost" onclick="closeModal()">${t('keepShopping')}</button><button class="btn btn-primary" onclick="coGo(2)">${t('continue')}</button></div>
+    `:""}
+    ${coStep===2?`
+      <div class="co-box"><h4>${t('coContact')}</h4>
+        <div class="two"><div class="field"><label>${t('coName')}</label><input id="c_name" placeholder="${t('coNamePh')}"></div><div class="field"><label>${t('coPhone')}</label><input id="c_phone" placeholder="${t('coPhonePh')}"></div></div>
+        <div class="field"><label>${t('coEmail')}</label><input id="c_email" type="email" placeholder="${t('coEmailPh')}"></div>
+      </div>
+      ${needShip?`<div class="co-box"><h4>${t('coAddrH')}</h4><div class="field"><label>${t('coAddr')}</label><input id="c_addr" placeholder="${t('coAddrPh')}"></div><div class="two"><div class="field"><label>${t('coCity')}</label><input id="c_city" placeholder="${t('coCityPh')}"></div><div class="field"><label>${t('coGov')}</label><select id="c_gov"><option>${t('govCairo')}</option><option>${t('govGiza')}</option><option>${t('govAlex')}</option><option>${t('govOther')}</option></select></div></div></div>`:`<div class="co-box"><h4>${t('coPickupOnlyH')}</h4><div style="font-size:13.5px;color:var(--muted)">${t('coPickupOnlyT')}</div></div>`}
+      <div class="co-nav"><button class="btn btn-ghost" onclick="coGo(1)">${t('back')}</button><button class="btn btn-primary" onclick="placeOrder()">${t('placeOrder')}</button></div>
+    `:""}
+    ${coStep===3?`
+      <div class="confirm">
+        <div class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" style="width:32px;height:32px"><path d="M20 6 9 17l-5-5"/></svg></div>
+        <h2>${t('orderPlaced')}</h2><p>${t('orderConfirm')}</p>
+        <div class="oid" id="oid"></div>
+        ${pick.length?`<div class="pickup-card"><b>${t('confPickup')}</b><br>${(()=>{const set=[...new Set(pick.map(c=>c.store))];return set.map(sid=>sName(storeById(sid))+" ("+sAddr(storeById(sid))+")").join("<br>");})()}<br><span style="color:var(--sage);font-weight:600">${t('readyAbout2h')}</span></div>`:""}
+        ${ship.length?`<div class="pickup-card"><b>${t('confDelivery')}</b><br>${t('onTheWay')(`<span class="ltr-num">${ship.length}</span>`)}</div>`:""}
+        <button class="btn btn-primary" style="margin-top:8px" onclick="finishOrder()">${t('continueShopping')}</button>
+      </div>
+    `:""}
+  </div>`;
+}
+function coGo(s){coStep=s;renderCheckout();}
+function placeOrder(){
+  if(coStep===2){
+    const name=document.getElementById("c_name"), email=document.getElementById("c_email");
+    if(name&&!name.value.trim()){toast(t('enterName'));name.focus();return;}
+    if(email&&!/^\S+@\S+\.\S+$/.test(email.value)){toast(t('validEmail'));email.focus();return;}
+    if(shipItems().length){ const addr=document.getElementById("c_addr"); if(addr&&!addr.value.trim()){toast(t('enterAddr'));addr.focus();return;} }
+  }
+  coStep=3; renderCheckout();
+  document.getElementById("oid").innerHTML=t('orderId')+'<span class="ltr-num">'+Math.floor(100000+(cart.length*4391+cartTotal()*7)%900000)+'</span>';
+  cart=[]; persist();
+}
+function finishOrder(){closeModal();}
+
+/* ============ MISC ============ */
+let tT;
+function toast(msg){const t=document.getElementById("toast");document.getElementById("toastMsg").textContent=msg;t.classList.add("show");clearTimeout(tT);tT=setTimeout(()=>t.classList.remove("show"),2400);}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeModal();closeCart();}});
+
+/* ============ INIT ============ */
+setLang(lang);
+updateCount();
+</script>
+</body>
+</html>
